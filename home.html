@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Issue Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<nav class="bg-white shadow px-8 py-4 flex justify-between items-center">
+
+  <div class="flex items-center gap-2">
+    <div class="flex justify-center">
+    <div class="bg-gray-800 p-2 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-10 h-10">
+        <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-1.87c-3.06.66-3.7-1.48-3.7-1.48-.5-1.28-1.22-1.62-1.22-1.62-.99-.68.07-.67.07-.67 1.1.08 1.67 1.12 1.67 1.12.97 1.67 2.55 1.18 3.17.9.1-.7.38-1.18.69-1.45-2.44-.28-5.01-1.22-5.01-5.42 0-1.2.43-2.18 1.12-2.95-.11-.28-.49-1.42.11-2.96 0 0 .92-.29 3.01 1.13a10.5 10.5 0 015.48 0c2.09-1.42 3.01-1.13 3.01-1.13.6 1.54.22 2.68.11 2.96.7.77 1.12 1.75 1.12 2.95 0 4.21-2.58 5.13-5.03 5.41.39.33.74.98.74 1.97v2.92c0 .29.2.64.76.53A10.99 10.99 0 0023.25 11.75C23.25 5.48 18.27.5 12 .5z"/>
+      </svg>
+    </div>
+  </div>
+
+    <h1 class="text-2xl font-bold text-blue-600">
+    GitHub Issues Tracker
+  </h1>
+  </div>
+
+
+
+  <div class="flex gap-2">
+
+    <input
+      id="search-input"
+      type="text"
+      placeholder="Search issues..."
+      class="border px-3 py-1 rounded outline-none"
+    >
+
+    <button
+      onclick="searchIssue()"
+      class="bg-blue-600 text-white font-medium px-4 py-1 rounded"
+    >
+      + New Issue
+    </button>
+
+  </div>
+
+</nav>
+
+
+
+
+<!-- Main Container -->
+<section class="max-w-7xl mx-auto mt-8 px-6">
+
+
+<!-- Tabs -->
+<div class="bg-white shadow px-8 py-6 flex justify-between items-center">
+    <div class="flex gap-3">
+
+<button
+id="allBtn"
+onclick="filterIssues('all')"
+class="tab-btn filter-btn bg-blue-600 text-white px-5 py-2 rounded"
+>
+All
+</button>
+
+<button
+id="openBtn"
+onclick="filterIssues('open')"
+class="tab-btn filter-btn bg-gray-200 px-5 py-2 rounded"
+>
+Open
+</button>
+
+<button
+id="closedBtn"
+onclick="filterIssues('closed')"
+class="tab-btn filter-btn bg-gray-200 px-5 py-2 rounded"
+>
+Closed
+</button>
+
+</div>
+</div>
+
+
+
+<!-- Issue Count Line -->
+<div class="bg-white shadow px-8 py-6 flex justify-between items-center mt-6">
+  <div class="flex justify-between items-center w-full">
+
+<div class="flex items-center gap-4">
+  <div class="bg-blue-100 p-2 rounded-full">
+    <img src="assets/Aperture.png" alt="" class="w-8 h-8">
+  </div>
+  <div>
+    <h2 id="issue-count" class="text-xl font-bold">50 Issues</h2>
+    <p class="text-gray-600 text-sm">Track and manage your project issues</p>
+  </div>
+</div>
+
+    <div class="flex gap-4 text-sm">
+      <span class="text-green-600 font-medium">● Open</span>
+      <span class="text-purple-600 font-medium">● Closed</span>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Spinner -->
+<div
+id="spinner"
+class="text-center py-10 hidden"
+>
+
+Loading...
+
+</div>
+
+
+
+<!-- Issue Cards -->
+<div
+id="issues-container"
+class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"
+></div>
+</section>
+
+
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center">
+
+  <!-- Modal Box -->
+  <div class="bg-white w-[600px] rounded-lg shadow-lg p-6 relative">
+
+    <h2 id="modal-title" class="text-2xl font-bold mb-2"></h2>
+
+    <div class="flex items-center gap-3 mb-3">
+      <span id="modal-status" class="bg-green-500 text-white text-xs px-3 py-1 rounded-full"></span>
+      <p id="modal-date" class="text-sm text-gray-500"></p>
+    </div>
+
+    <div class="flex gap-2 mb-4">
+      <span id="modal-label1" class="bg-red-100 text-red-500 text-xs px-3 py-1 rounded-full"></span>
+      <span id="modal-label2" class="bg-yellow-100 text-yellow-600 text-xs px-3 py-1 rounded-full"></span>
+    </div>
+
+    <p id="modal-desc" class="text-gray-500 mb-6"></p>
+
+
+
+    <div class="mb-6">
+  <div>
+    <p class="text-gray-400 text-sm">Assignee:</p>
+    <p id="modal-assignee" class="font-semibold"></p>
+  </div>
+
+  <div class="text-center mt-4">
+    <p class="text-gray-400 text-sm">Priority:</p>
+    <span id="modal-priority" class="bg-red-500 text-white text-xs px-3 py-1 rounded-full"></span>
+  </div>
+</div>
+
+
+
+    <div class="flex justify-end">
+      <button onclick="closeModal()" class="bg-purple-600 text-white px-5 py-2 rounded">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+<script src="js/issues.js"></script>
+
+</body>
+</html>

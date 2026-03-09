@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Issues Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white shadow-lg rounded-xl p-8 w-96 text-center">
+
+  <!-- Logo -->
+  <div class="flex justify-center mb-4">
+    <div class="bg-gray-800 p-4 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-10 h-10">
+        <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-1.87c-3.06.66-3.7-1.48-3.7-1.48-.5-1.28-1.22-1.62-1.22-1.62-.99-.68.07-.67.07-.67 1.1.08 1.67 1.12 1.67 1.12.97 1.67 2.55 1.18 3.17.9.1-.7.38-1.18.69-1.45-2.44-.28-5.01-1.22-5.01-5.42 0-1.2.43-2.18 1.12-2.95-.11-.28-.49-1.42.11-2.96 0 0 .92-.29 3.01 1.13a10.5 10.5 0 015.48 0c2.09-1.42 3.01-1.13 3.01-1.13.6 1.54.22 2.68.11 2.96.7.77 1.12 1.75 1.12 2.95 0 4.21-2.58 5.13-5.03 5.41.39.33.74.98.74 1.97v2.92c0 .29.2.64.76.53A10.99 10.99 0 0023.25 11.75C23.25 5.48 18.27.5 12 .5z"/>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="text-2xl font-semibold">GitHub Issues Tracker</h2>
+  <p class="text-gray-500 text-sm mb-6">Sign in to manage your issues</p>
+
+  <!-- Username -->
+  <div class="text-left mb-4">
+    <label class="text-sm font-medium">Username</label>
+    <input id="input-username"
+      type="text"
+      placeholder="Enter Username"
+      class="w-full mt-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+    <p class="text-xs text-purple-600 mt-1">Default: admin</p>
+  </div>
+
+  <!-- Password -->
+  <div class="text-left mb-4">
+    <label class="text-sm font-medium">Password</label>
+    <input id="input-password"
+      type="password"
+      placeholder="Enter Password"
+      class="w-full mt-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+    <p class="text-xs text-purple-600 mt-1">Default: admin123</p>
+  </div>
+
+  <!-- Button -->
+  <button id="login-btn"
+    class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2 rounded-lg font-semibold">
+    Sign In
+  </button>
+
+  <div class="my-4 text-gray-400">OR</div>
+
+  <div class="bg-gray-100 p-3 rounded-lg text-sm">
+    <p><b>Username:</b> admin</p>
+    <p><b>Password:</b> admin123</p>
+  </div>
+
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>
